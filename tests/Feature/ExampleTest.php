@@ -16,6 +16,7 @@ class ExampleTest extends TestCase
      */
     public function testHomeTest()
     {
+        $this->disableExceptionHandling();
         $response = $this->get('/');
 
         $response->assertStatus(200);
