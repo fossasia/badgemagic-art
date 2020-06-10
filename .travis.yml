@@ -4,8 +4,6 @@ language: php
 php:
   - 7.2
 
-node_js: 12
-
 cache:
   directories:
   - vendor
@@ -13,6 +11,9 @@ cache:
 
 notifications:
   email: false
+
+before_install:
+  - nvm use 12.16
 
 install:
   - travis_retry composer self-update
