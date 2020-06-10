@@ -6,6 +6,7 @@ php:
 cache:
   directories:
   - vendor
+  - node_modules
 
 notifications:
   email: false
@@ -13,6 +14,7 @@ notifications:
 before_script:
   - travis_retry composer self-update
   - travis_retry composer update --no-interaction --prefer-source
+  - yarn
 
 script:
   - phpunit --coverage-text --coverage-clover=coverage.xml
