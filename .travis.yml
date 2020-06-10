@@ -1,7 +1,10 @@
+dist: bionic
 language: php
 
 php:
   - 7.2
+
+node_js: 12
 
 cache:
   directories:
@@ -10,9 +13,6 @@ cache:
 
 notifications:
   email: false
-
-before_install:
-  - nvm install 12.18
 
 install:
   - travis_retry composer self-update
