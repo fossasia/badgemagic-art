@@ -3,8 +3,6 @@ language: php
 php:
   - 7.2
 
-node_js: 12
-
 cache:
   directories:
   - vendor
@@ -13,7 +11,10 @@ cache:
 notifications:
   email: false
 
-before_script:
+before_install:
+  - nvm install 12.18
+
+install:
   - travis_retry composer self-update
   - travis_retry composer update --no-interaction --prefer-source
   - yarn
@@ -21,7 +22,7 @@ before_script:
 script:
   - phpunit --coverage-text --coverage-clover=coverage.xml
 
-after_script:
+after_success:
   - wget https://scrutinizer-ci.com/ocular.phar
   - php ocular.phar code-coverage:upload --format=php-clover coverage.xml
   - bash <(curl -s https://codecov.io/bash)
