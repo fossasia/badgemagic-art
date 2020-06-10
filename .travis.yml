@@ -13,7 +13,7 @@ notifications:
   email: false
 
 before_install:
-  - nvm use 12.16
+  - nvm use 12.16.1
 
 install:
   - travis_retry composer self-update
