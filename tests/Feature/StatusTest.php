@@ -32,10 +32,8 @@ class StatusTest extends TestCase
     {
         $response = $this->get('login');
         parse_str(parse_url($response->headers->get('location'))['query'], $query);
-        $client_id = config('services.github.client_id');
-        $redirect = urlencode(config('services.github.redirect'));
 
-        $response->assertRedirect('https://github.com/login/oauth/authorize?client_id='.$client_id.'&redirect_uri='.$redirect.'&scope=user%3Aemail%2Cadmin%3Aorg&response_type=code&state='.$query['state']);
+        $response->assertRedirect('https://github.com/login/oauth/authorize?scope=user%3Aemail%2Cadmin%3Aorg&response_type=code&state='.$query['state']);
     }
 
     /**
