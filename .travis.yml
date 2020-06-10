@@ -15,7 +15,7 @@ before_script:
   - travis_retry composer update --no-interaction --prefer-source
 
 script:
-  - ./vendor/bin/phpunit --coverage-text --coverage-clover=coverage.xml
+  - phpunit --coverage-text --coverage-clover=coverage.xml
 
 after_script:
   - wget https://scrutinizer-ci.com/ocular.phar
