@@ -3,7 +3,7 @@ language: php
 php:
   - 7.2
 
-node: 12
+node_js: 12
 
 cache:
   directories:
