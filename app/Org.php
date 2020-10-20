@@ -11,7 +11,7 @@ class Org extends Model
     public $incrementing = false;
 
     protected $hidden = [
-        'password', 'role', 'userid',
+        'password', 'role'
     ];
 
     public function user()
