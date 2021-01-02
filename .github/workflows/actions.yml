@@ -35,10 +35,14 @@ jobs:
       with:
         php-version: '7.3'
 
-    - name: Installing Node and NPM
-      run: nvm install 12.16
+    - name: Setup Node.js
+      uses: actions/setup-node@v1
+      if: steps.cache-node.outputs.cache-hit != 'true'
+      with:
+        node-version: 12.x
 
     - name: Installing Dependencies
+      if: steps.cache-node.outputs.cache-hit != 'true'
       run: yarn
 
     - name: Installing Scripts
