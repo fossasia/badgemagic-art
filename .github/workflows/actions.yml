@@ -51,6 +51,6 @@ jobs:
       run: yarn
 
     - name: Installing Scripts
-      run:  phpunit --coverage-text --coverage-clover=coverage.xml
+      run:  vendor/bin/phpunit --coverage-text --coverage-clover=coverage.xml
 
     - run: bash <(curl -s https://codecov.io/bash)
