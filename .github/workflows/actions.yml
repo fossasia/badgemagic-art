@@ -15,14 +15,26 @@ jobs:
 
     - name: Cache node modules
       uses: actions/cache@v2
+      with:
+        path: node_modules
+        key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-yarn
       env:
         cache-name: cache-node-modules
 
     - name: Cache vendor directory
       uses: actions/cache@v2
+      with:
+        path: vendor
+        key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-composer
       env:
         cache-name: cache-vendor
 
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
       with:
         php-version: '7.3'
 
