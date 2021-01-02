@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v2
+      with:
+        fetch-depth: 2 # For codecov commit SHA detector
 
     - name: Cache node modules
       uses: actions/cache@v2
@@ -50,7 +52,7 @@ jobs:
       if: steps.cache-node.outputs.cache-hit != 'true'
       run: yarn
 
-    - name: Installing Scripts
+    - name: Running Tests
       run:  vendor/bin/phpunit --coverage-text --coverage-clover=coverage.xml
 
     - run: bash <(curl -s https://codecov.io/bash)
