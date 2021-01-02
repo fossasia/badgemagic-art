@@ -44,8 +44,7 @@ jobs:
     - name: Installing PHP dependencies
       if: steps.cache-php.outputs.cache-hit != 'true'
       run: |
-        composer self-update
-        COMPOSER_DISCARD_CHANGES=true composer update --no-interaction --prefer-source
+        composer install --no-interaction
 
     - name: Installing Dependencies
       if: steps.cache-node.outputs.cache-hit != 'true'
