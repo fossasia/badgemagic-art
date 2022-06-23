@@ -6,7 +6,7 @@
 [![license](https://img.shields.io/github/license/fossasia/orgmanager.svg)](LICENSE.md)
 [![Packagist](https://img.shields.io/packagist/v/fossasia/orgmanager.svg)](https://packagist.org/packages/fossasia/orgmanager)
 
-Orgmanager is an invite system for GitHub organizations created by [Miguel Piedrafita](https://github.com/m1guelpf). FOSSASIA is using the system and we decided to fork it and update it to keep it running. We also encourage the community to continue the development. An automatically deployed version of Orgmanager from the repository at FOSSASIA is available at [orgmanager.herokuapp.com](https://orgmanager.herokuapp.com). It can be use by anyone to commit chnages in it
+Orgmanager is an invite system for GitHub organizations created by [Miguel Piedrafita](https://github.com/m1guelpf). FOSSASIA is using the system and we decided to fork it and update it to keep it running. We also encourage the community to continue the development. An automatically deployed version of Orgmanager from the repository at FOSSASIA is available at [orgmanager.herokuapp.com](https://orgmanager.herokuapp.com). It can be use by anyone to commit chnages in it.
 
 ## Dependencies
 
