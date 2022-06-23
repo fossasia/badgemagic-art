@@ -23,11 +23,11 @@ Orgmanager is an invite system for GitHub organizations created by [Miguel Piedr
 
 ## Installation
 
-To install OrgManager, ensure you fulfill the minimum version requirements and then follow the steps below.
+To install OrgManager, ensure you fulfill the minimum version requirements and then follow the steps given below.
 
 ## Requirements
 
-To install and run the OrgManager you need need:
+To install and run the OrgManager you need :
 
 - A web server of your choice - (We recommend [hotel](https://github.com/typicode/hotel) for development, as it is easy to setup and doesn't require any configuration.)
 - PHP - (At least v5.6.4, although v7.* is recommended. [Installing PHP](http://php.net/manual/en/install.php))
