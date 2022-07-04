@@ -23,7 +23,7 @@ Orgmanager is an invite system for GitHub organizations created by [Miguel Piedr
 
 ## Installation
 
-To install OrgManager, ensure you fulfill the minimum version requirements and then follow the steps given below.
+To install OrgManager, ensure you will fulfill the minimum version requirements and then follow the steps given below.
 
 ## Requirements
 
