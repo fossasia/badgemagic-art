@@ -149,6 +149,51 @@ Upload command:
 ./led-badge-11x44.py -m 4 -s 8 :designs/nyan-cat/nyan-cat.png:
 ```
 
+A second version, `nyan-cat-rainbow.gif`, has a rainbow trail and passing stars
+(66 frames):
+
+```bash
+./led-badge-11x44.py -m 5 -s 3 -w 48 :designs/nyan-cat/nyan-cat-rainbow.gif:
+```
+
+### Eyes
+
+Located in `designs/eyes/`: two big eyes that blink, and a smile.
+
+```bash
+./led-badge-11x44.py -m 5 -s 5 -w 48 :designs/eyes/eyes.gif:
+```
+
+### Rain
+
+Located in `designs/rain/`: falling rain in four loop lengths (6, 42, 44 and 88
+frames).
+
+```bash
+./led-badge-11x44.py -m 5 -s 5 -w 48 :designs/rain/digital-rain-42.gif:
+```
+
+### Jellyfish
+
+Located in `designs/jellyfish/`: jellyfish drifting across the display, upright
+or rotated for a badge worn sideways.
+
+```bash
+./led-badge-11x44.py -m 5 -s 3 -w 48 :designs/jellyfish/jellyfish-vertical-6.gif:
+```
+
+### Game of Life
+
+Located in `designs/game-of-life/`: gliders, spaceships and a glider gun from
+Conway's Game of Life.
+
+```bash
+./led-badge-11x44.py -m 5 -s 5 -w 48 :designs/game-of-life/life-glider-gun.gif:
+```
+
+Designs are grouped by topic, one directory per topic. See the `README.md` in
+each directory for the files, frame counts and which badge firmware plays them.
+
 ## Contributing
 
 We welcome your pixel art designs!
@@ -159,7 +204,7 @@ We welcome your pixel art designs!
 2. **Create your design** following the PNG requirements above
 3. **Add to `designs/` directory:**
    ```
-   designs/your-name/
+   designs/your-topic/
    ├── your-design.gif (optional, source file)
    ├── your-design.png (required, badge-ready)
    └── README.md (description, upload command, author section - optional)

@@ -6,6 +6,8 @@ An animated cat pixel art for LED badges.
 
 - `nyan-cat.gif` - Source animation (44×11 pixels, 13 frames)
 - `nyan-cat.png` - Badge-ready format (572×11 pixels)
+- `nyan-cat-rainbow.gif` - Cat flying with a rainbow trail and passing stars (44×11 pixels, 66 frames)
+- `nyan-cat-rainbow.png` - Badge-ready format (2904×11 pixels)
 
 ## Upload to Badge
 
@@ -16,6 +18,21 @@ An animated cat pixel art for LED badges.
 **Parameters:**
 - `-m 4` - Mode 4 (still-centered, cycles through frames in place)
 - `-s 8` - Speed 8 (fastest animation speed)
+
+The rainbow version:
+
+```bash
+./led-badge-11x44.py -m 5 -s 3 -w 48 :designs/nyan-cat/nyan-cat-rainbow.gif:
+```
+
+- `-m 5` - Mode 5 (animation, shows one frame after the other)
+- `-w 48` - Frame spacing for the original firmware. Leave it out for the
+  open-source [badgemagic-firmware](https://github.com/fossasia/badgemagic-firmware),
+  which uses 44
+
+With 66 frames it is longer than the 42 frames the newer original firmware
+plays completely; during our testing that build restarted long animations
+early. The older build and the open-source firmware play longer ones.
 
 ## How It Was Created
 
