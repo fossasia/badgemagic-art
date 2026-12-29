@@ -210,12 +210,31 @@ We welcome your pixel art designs!
    └── README.md (description, upload command, author section - optional)
    ```
 4. **Add author credit** (optional): Include an Author section in your design's README with your GitHub/social links to get credit for your work
-5. **Test on your badge** before submitting
-6. **Open a Pull Request** with:
+5. **Add your design to `index.json`** to list it in the Badge Magic app
+   (see [Listing a design in the app](#listing-a-design-in-the-app))
+6. **Test on your badge** before submitting
+7. **Open a Pull Request** with:
    - Clear title (e.g., "Add dancing robot animation")
    - Description of your design
    - Screenshot or GIF preview
    - Upload command
+
+### Listing a design in the app
+
+The Badge Magic app will use `index.json` to show the designs of this
+repository. Add one entry per design to the `designs` list:
+
+```json
+{"id": "dancing-robot", "name": "Dancing Robot", "file": "designs/robots/dancing-robot.png", "author": "your-name", "license": "Apache-2.0", "speed": 5}
+```
+
+- **id:** unique, with lowercase letters, digits and hyphens only. Do not change
+  it later.
+- **name:** shown in the app, without any of `\ / : * ? " < > |`
+- **file:** path of the 44x11 badge-ready PNG, with up to 123 frames
+- **author:** name to credit
+- **license:** license of the design
+- **speed:** from 1 (slowest) to 8 (fastest)
 
 ### Design Tips
 
