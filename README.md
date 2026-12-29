@@ -231,7 +231,8 @@ repository. Add one entry per design to the `designs` list:
 - **id:** unique, with lowercase letters, digits and hyphens only. Do not change
   it later.
 - **name:** shown in the app, without any of `\ / : * ? " < > |`
-- **file:** path of the 44x11 badge-ready PNG, with up to 123 frames
+- **file:** path of the badge-ready PNG, with up to 123 frames of 44x11 pixels
+  side by side
 - **author:** name to credit
 - **license:** license of the design
 - **speed:** from 1 (slowest) to 8 (fastest)
