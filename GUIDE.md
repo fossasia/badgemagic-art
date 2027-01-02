@@ -164,7 +164,7 @@ We welcome your pixel art designs!
    └── README.md (description, upload command, author section - optional)
    ```
 4. **Build the badge-ready PNG** with `python3 tools/strip.py designs/your-topic/your-design.gif`
-5. **Add it to the [README](README.md)**: put the design in the list at the top of `tools/make-previews.sh`, run that script to draw its picture, and write its section
+5. **List it**: add a row to its topic's `README.md` and to [DESIGNS.md](DESIGNS.md), then run `./tools/make-previews.sh` to draw its picture — the script finds every design under `designs/` by itself
 6. **Add author credit** (optional): Include an Author section in your design's README with your GitHub/social links to get credit for your work
 7. **Test on your badge** before submitting
 8. **Open a Pull Request** with:
