@@ -164,6 +164,7 @@ In short:
 | Two eyes that blink, and a smile | `designs/eyes/` |
 | Jellyfish, upright or for a badge worn sideways | `designs/jellyfish/` |
 | Gliders, spaceships and a glider gun from Conway's Game of Life | `designs/game-of-life/` |
+| Sixty-two procedural effects, contributed from another project | `designs/lartsch-effects/` |
 
 Designs are grouped by topic, one directory per topic. See the `README.md` in
 each directory for the files, frame counts and which badge firmware plays them.
@@ -221,6 +222,8 @@ We welcome your pixel art designs!
 ### In this repository
 
 - `tools/strip.py` - a 44×11 GIF to the badge-ready PNG
+- `tools/fromstrip.py` - the other way round: a badge-ready strip from another
+  project back to the GIF and PNG kept here, at any frame spacing
 - `tools/preview.py` - a badge-ready PNG drawn as the LEDs show it
 - `tools/make-previews.sh` - redraws every picture in [DESIGNS.md](DESIGNS.md)
 
@@ -231,3 +234,9 @@ See [LICENSE](LICENSE) file for details.
 ## Credits
 
 Built for badge magic and other supported badges.
+
+`designs/lartsch-effects/` holds sixty-two animations by
+[Lartsch](https://github.com/Lartsch), drawn by the effect engine in
+[Lartsch/badgemagic-animations](https://github.com/Lartsch/badgemagic-animations)
+and used here under the MIT licence, which is kept with them in
+[`designs/lartsch-effects/LICENSE.txt`](designs/lartsch-effects/LICENSE.txt).

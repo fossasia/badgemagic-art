@@ -25,6 +25,10 @@ Sixteen files in all: nine designs, some of them in more than one loop length.
 Which length to use depends on the firmware — see
 [Which file for which badge](#which-file-for-which-badge).
 
+On top of those there is a whole collection of sixty-two procedural effects,
+contributed from another project and listed on its own page — see
+[Procedural effects](#procedural-effects) below.
+
 ## Nyan Cat
 
 ![Nyan Cat](previews/nyan-cat.gif)
@@ -160,6 +164,33 @@ A Gosper glider gun, firing a glider every thirty frames.
 
 ```bash
 ./led-badge-11x44.py -m 5 -s 5 -w 48 :designs/game-of-life/life-glider-gun.gif:
+```
+
+## Procedural effects
+
+![Plasma](previews/lartsch/plasma.gif)
+![Pac-Man](previews/lartsch/pacman.gif)
+![A diver holding depth](previews/lartsch/diver.gif)
+
+Sixty-two more animations, by [Lartsch](https://github.com/Lartsch) and drawn
+by the effect engine in
+[Lartsch/badgemagic-animations](https://github.com/Lartsch/badgemagic-animations):
+demoscene plasma and tunnels, Pac-Man, Pong and Conway, meters and scopes,
+cartoon gags, and ten upright pieces for a badge worn on its end. They are
+MIT-licensed, and the licence sits with them.
+
+They live in one directory rather than by topic, so that their provenance and
+their licence stay together. **Every one of the sixty-two, with a picture:
+[designs/lartsch-effects/README.md](designs/lartsch-effects/README.md).**
+
+| | |
+|---|---|
+| Designs | 62, each 120 frames, 5280×11 |
+| Worn | 52 flat, 10 on end |
+| Licence | MIT, [`designs/lartsch-effects/LICENSE.txt`](designs/lartsch-effects/LICENSE.txt) |
+
+```bash
+./led-badge-11x44.py -m 5 -s 8 :designs/lartsch-effects/plasma.gif:
 ```
 
 ## Which file for which badge

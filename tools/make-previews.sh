@@ -33,3 +33,11 @@ for entry in "$@"; do
 	# A long loop is cut short: the point is to show what it looks like.
 	$PREVIEW "$1" --out "previews/$name.gif" --fps "$2" --max-frames 48
 done
+
+# The imported collection: one picture each, smaller, because they are shown
+# sixty-two to a page in designs/lartsch-effects/README.md.
+mkdir -p previews/lartsch
+for strip in designs/lartsch-effects/*.png; do
+	name=$(basename "$strip" .png)
+	$PREVIEW "$strip" --out "previews/lartsch/$name.gif" --fps 10 --max-frames 36 --cell 8
+done
