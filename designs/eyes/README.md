@@ -2,6 +2,15 @@
 
 A face for the badge: two big eyes that blink, and a smile.
 
+## Designs
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="../../previews/eyes.gif" width="330" alt="Two eyes that blink, and a smile"><br><code>eyes</code><br>Two eyes that blink, and a smile</td>
+<td width="50%"></td>
+</tr>
+</table>
+
 ## Files
 
 - `eyes.gif` - Source animation (44×11 pixels, 21 frames)

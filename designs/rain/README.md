@@ -2,6 +2,15 @@
 
 Falling rain in the style of a "digital rain" screen: 22 columns of drops running down the display, looping without a visible jump.
 
+## Designs
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="../../previews/digital-rain.gif" width="330" alt="Two speeds of falling columns"><br><code>digital-rain</code><br>Two speeds of falling columns</td>
+<td width="50%" align="center"><img src="../../previews/digital-rain-shimmer.gif" width="330" alt="A second take: drops with shimmering trails"><br><code>digital-rain-shimmer</code><br>A second take: drops with shimmering trails</td>
+</tr>
+</table>
+
 ## Files
 
 Each animation comes as a source GIF (44×11 pixels) and as a badge-ready PNG
@@ -13,6 +22,7 @@ with all frames side by side.
 | `digital-rain-long.gif` | `digital-rain-long.png` (3872×11) | 88 | Longer loop, all columns at the same speed |
 | `digital-rain-42.gif` | `digital-rain-42.png` (1848×11) | 42 | Three speeds of columns, sized for the newer original firmware |
 | `digital-rain-6.gif` | `digital-rain-6.png` (264×11) | 6 | Shortest loop, columns at one, two or three pixels per frame |
+| `digital-rain-shimmer.gif` | `digital-rain-shimmer.png` (5280×11) | 120 | A second take: drops with shimmering trails |
 
 ## Upload to Badge
 
@@ -56,3 +66,8 @@ The PNG files were made from the GIFs by placing the frames next to each other.
 ## Author
 
 Created by [@marcoag](https://github.com/marcoag)
+
+`digital-rain-shimmer` was created by [@Lartsch](https://github.com/Lartsch) with the effect
+engine in [badgemagic-animations](https://github.com/Lartsch/badgemagic-animations),
+and is used here under the MIT licence — the text is in
+[`../LICENSE-lartsch.txt`](../LICENSE-lartsch.txt).

@@ -2,12 +2,27 @@
 
 An animated cat pixel art for LED badges.
 
+## Designs
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="../../previews/nyan-cat.gif" width="330" alt="The cat, bobbing"><br><code>nyan-cat</code><br>The cat, bobbing</td>
+<td width="50%" align="center"><img src="../../previews/nyan-cat-rainbow.gif" width="330" alt="Flying with a rainbow trail and passing stars"><br><code>nyan-cat-rainbow</code><br>Flying with a rainbow trail and passing stars</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="../../previews/nyan-cat-bobbing.gif" width="330" alt="A second take: the cat on a wiggling trail"><br><code>nyan-cat-bobbing</code><br>A second take: the cat on a wiggling trail</td>
+<td width="50%"></td>
+</tr>
+</table>
+
 ## Files
 
 - `nyan-cat.gif` - Source animation (44×11 pixels, 13 frames)
 - `nyan-cat.png` - Badge-ready format (572×11 pixels)
 - `nyan-cat-rainbow.gif` - Cat flying with a rainbow trail and passing stars (44×11 pixels, 66 frames)
 - `nyan-cat-rainbow.png` - Badge-ready format (2904×11 pixels)
+- `nyan-cat-bobbing.gif` - A second take: the cat bobbing on a wiggling trail (44×11 pixels, 120 frames)
+- `nyan-cat-bobbing.png` - Badge-ready format (5280×11 pixels)
 
 ## Upload to Badge
 
@@ -50,3 +65,8 @@ The `negate` filter inverts colors so the cat appears bright on the dark LED bac
 ## Author
 
 Created by [@marcoag](https://github.com/marcoag)
+
+`nyan-cat-bobbing` was created by [@Lartsch](https://github.com/Lartsch) with the effect
+engine in [badgemagic-animations](https://github.com/Lartsch/badgemagic-animations),
+and is used here under the MIT licence — the text is in
+[`../LICENSE-lartsch.txt`](../LICENSE-lartsch.txt).
