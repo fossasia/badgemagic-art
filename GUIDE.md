@@ -166,12 +166,39 @@ We welcome your pixel art designs!
 4. **Build the badge-ready PNG** with `python3 tools/strip.py designs/your-topic/your-design.gif`
 5. **List it**: add a row to its topic's `README.md` and to [DESIGNS.md](DESIGNS.md), then run `./tools/make-previews.sh` to draw its picture — the script finds every design under `designs/` by itself
 6. **Add author credit** (optional): Include an Author section in your design's README with your GitHub/social links to get credit for your work
-7. **Test on your badge** before submitting
+7. **Test your design on the badge** before submitting. The quickest way is the
+   [led-name-badge-ls32](https://github.com/fossasia/led-name-badge-ls32) Python
+   tool from [Prerequisites](#prerequisites) above, which uploads a design over
+   USB in one command:
+   ```bash
+   ./led-badge-11x44.py -m 5 -s 8 :designs/your-topic/your-design.gif:
+   ```
+   `-m 5` plays the frames one after another and `-s 8` is the fastest speed; add
+   `-w 48` if the badge still runs the original firmware. [Upload
+   Designs](#upload-designs) above has the other modes.
 8. **Open a Pull Request** with:
    - Clear title (e.g., "Add dancing robot animation")
    - Description of your design
    - Screenshot or GIF preview
    - Upload command
+
+### Listing a design in the app
+
+The Badge Magic app will use `index.json` to show the designs of this
+repository. Add one entry per design to the `designs` list:
+
+```json
+{"id": "dancing-robot", "name": "Dancing Robot", "file": "designs/robots/dancing-robot.png", "author": "your-name", "license": "Apache-2.0", "speed": 5}
+```
+
+- **id:** unique, with lowercase letters, digits and hyphens only. Do not change
+  it later.
+- **name:** shown in the app, without any of `\ / : * ? " < > |`
+- **file:** path of the badge-ready PNG, with up to 123 frames of 44x11 pixels
+  side by side
+- **author:** name to credit
+- **license:** license of the design
+- **speed:** from 1 (slowest) to 8 (fastest)
 
 ### Design Tips
 
