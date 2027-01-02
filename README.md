@@ -1,270 +1,167 @@
 # BadgeMagic Art
 
-A collection of pixel art designs for LED name badges (11x44 pixel displays).
+Pixel art for the 44×11 LED name badges: 71 designs in 14 topics, each as a
+source GIF and as a badge-ready PNG with its frames side by side.
 
-## Hardware Compatibility
+**[Every design in one list →](DESIGNS.md)**
 
-This repository contains designs for LED badges with:
-- **11x44 pixels** (most common)
-- **12x48 pixels**
+**[How to upload one, and how to make your own →](GUIDE.md)**
 
-These badges typically identify as:
-```
-idVendor=0416, idProduct=5020
-LSicroelectronics LS32 Custm HID
-```
+The pictures below are drawn from each design's own badge-ready PNG — the same
+file the badge is sent — by `tools/make-previews.sh`, so a picture cannot show
+something the badge would not. They are not photographs of a badge, and a loop
+longer than 48 frames is cut short here.
 
-## Quick Start
+## The designs
 
-### Prerequisites
-
-Install the LED badge python tool from [led-badge-ls32](https://github.com/fossasia/led-name-badge-ls32):
-
-```bash
-# Install dependencies (Debian/Ubuntu)
-sudo apt install python3-usb python3-pil
-
-# Install udev rules for non-root access
-sudo cp 99-led-badge-44x11.rules /etc/udev/rules.d/
-sudo udevadm control --reload-rules && sudo udevadm trigger
-```
-
-### Upload Designs
-
-```bash
-# Upload an animation (mode 4 = still-centered, speed 8 = fastest)
-./led-badge-11x44.py -m 4 -s 8 :path/to/design.png:
-
-# Upload text
-./led-badge-11x44.py "Hello World!"
-
-# Multiple messages
-./led-badge-11x44.py -m 0,4 -s 6,8 "Scrolling text" :animation.png:
-```
-
-## Creating Animations
-
-Some suggestions so you can create your own animations:
-
-### Step 1: Create or Source Your GIF
-
-Start with a GIF animation at any size. You can:
-- Create pixel art in [Piskel](https://www.piskelapp.com/)
-- Download existing GIFs
-- Convert videos to GIF
-
-### Step 2: Prepare in Piskel (Optional)
-
-1. Open [Piskel](https://www.piskelapp.com/)
-2. Import your GIF: **Import** → **Browse images**
-3. Edit your animation:
-   - Resize to roughly match 44x11 aspect ratio
-   - Adjust frame count (fewer frames = faster animation)
-   - Crop unnecessary areas
-   - Add/remove frames
-4. Export as GIF: **Export** → **GIF**
-
-### Step 3: Convert to Badge Format
-
-The badge requires PNGs with specific dimensions:
-
-**For 11x44 badges:**
-- Height: 11 pixels (fixed)
-- Width: 44 pixels × number of frames
-- Maximum: 123 frames (5,412 pixels wide)
-- Format: Tiled frames horizontally
-
-#### Conversion Command
-
-```bash
-# Basic conversion (13 frames)
-ffmpeg -i your_animation.gif -filter:v "negate,tile=13x1" -frames:v 1 -y output.png
-
-# With 123 frames (looped for smooth playback)
-ffmpeg -i your_animation.gif -filter_complex "negate,loop=8:1:0,trim=end_frame=123,tile=123x1" -frames:v 1 -y output.png
-```
-
-**Filter breakdown:**
-- `negate` - Inverts colors (bright animation on dark background)
-- `loop=8:1:0` - Loops the animation 8 more times
-- `trim=end_frame=123` - Limits to 123 frames (badge maximum)
-- `tile=123x1` - Arranges frames horizontally
-
-#### Advanced: Scaling GIFs
-
-If your GIF isn't already 44x11:
-
-```bash
-# Scale to 44x11, then tile
-ffmpeg -i your_animation.gif -filter:v "\
-format=gray,\
-eq=contrast=3.5:brightness=0.22,\
-unsharp=9:9:3,\
-scale=44:11:flags=lanczos,\
-negate,\
-tile=13x1" -frames:v 1 -y output.png
-```
-
-## PNG Requirements
-
-### Critical Specifications
-
-- **Height:** Exactly 11 pixels (or 12 for 12x48 badges)
-- **Width:** 44 × N frames (where N ≤ 123)
-- **Maximum frames:** 123 frames = 5,412 pixels wide
-- **Format:** All frames tiled horizontally in a single row
-- **Color:** Black and white would probably give you the best result.
-
-### Example Dimensions
-
-- 13 frames: 572 × 11 pixels
-- 24 frames: 1,056 × 11 pixels
-- 123 frames: 5,412 × 11 pixels (maximum)
-
-### Display Modes
-
-- **Mode 0:** Scroll left (default)
-- **Mode 1:** Scroll right
-- **Mode 2:** Scroll up
-- **Mode 3:** Scroll down
-- **Mode 4:** Still-centered (best for in-place animations)
-- **Mode 5:** Animation mode
-- **Mode 6:** Drop-down effect
-- **Mode 7:** Curtain effect
-- **Mode 8:** Laser effect
-
-**For tiled frame animations, use Mode 4.**
-
-## Examples
+Each topic has its own directory under `designs/`, and its page there shows
+every design in it with the frame counts, the upload command and the author.
+For a flat list of all of them with the directory each is in, see
+[DESIGNS.md](DESIGNS.md).
 
 ### Nyan Cat
 
-Located in `designs/nyan-cat/`:
+[![Nyan Cat](previews/nyan-cat.gif)](designs/nyan-cat/)
 
-- `nyan-cat.gif` - Source GIF (44×11, 13 frames)
-- `nyan-cat.png` - Converted for badge (572×11)
+The cat that started the repository, plain and with a rainbow trail.
 
-Upload command:
-```bash
-./led-badge-11x44.py -m 4 -s 8 :designs/nyan-cat/nyan-cat.png:
-```
-
-A second version, `nyan-cat-rainbow.gif`, has a rainbow trail and passing stars
-(66 frames):
-
-```bash
-./led-badge-11x44.py -m 5 -s 3 -w 48 :designs/nyan-cat/nyan-cat-rainbow.gif:
-```
-
-### Eyes
-
-Located in `designs/eyes/`: two big eyes that blink, and a smile.
-
-```bash
-./led-badge-11x44.py -m 5 -s 5 -w 48 :designs/eyes/eyes.gif:
-```
+3 designs: `nyan-cat`, `nyan-cat-bobbing`, `nyan-cat-rainbow`. → **[designs/nyan-cat/](designs/nyan-cat/)**
 
 ### Rain
 
-Located in `designs/rain/`: falling rain in four loop lengths (6, 42, 44 and 88
-frames).
+[![Rain](previews/digital-rain.gif)](designs/rain/)
 
-```bash
-./led-badge-11x44.py -m 5 -s 5 -w 48 :designs/rain/digital-rain-42.gif:
-```
+Digital rain: columns of drops running down the panel, looping without a jump.
+
+2 designs: `digital-rain`, `digital-rain-shimmer`. → **[designs/rain/](designs/rain/)**
+
+### Eyes
+
+[![Eyes](previews/eyes.gif)](designs/eyes/)
+
+A face for the badge: two big eyes that blink, and a smile.
+
+1 design: `eyes`. → **[designs/eyes/](designs/eyes/)**
 
 ### Jellyfish
 
-Located in `designs/jellyfish/`: jellyfish drifting across the display, upright
-or rotated for a badge worn sideways.
+[![Jellyfish](previews/jellyfish.gif)](designs/jellyfish/)
 
-```bash
-./led-badge-11x44.py -m 5 -s 3 -w 48 :designs/jellyfish/jellyfish-vertical-6.gif:
-```
+Jellyfish pulsing as they swim, upright or for a badge worn sideways.
+
+3 designs: `jellyfish`, `jellyfish-drifting`, `jellyfish-vertical`. → **[designs/jellyfish/](designs/jellyfish/)**
 
 ### Game of Life
 
-Located in `designs/game-of-life/`: gliders, spaceships and a glider gun from
-Conway's Game of Life.
+[![Game of Life](previews/life-glider-gun.gif)](designs/game-of-life/)
 
-```bash
-./led-badge-11x44.py -m 5 -s 5 -w 48 :designs/game-of-life/life-glider-gun.gif:
-```
+Gliders, spaceships and a Gosper gun, each frame one generation of Conway's rules.
 
-Designs are grouped by topic, one directory per topic. See the `README.md` in
-each directory for the files, frame counts and which badge firmware plays them.
+4 designs: `life-glider-gun`, `life-gliders`, `life-injected`, `life-spaceships`. → **[designs/game-of-life/](designs/game-of-life/)**
 
-## Contributing
+### Demoscene
 
-We welcome your pixel art designs!
+[![Demoscene](previews/plasma.gif)](designs/demoscene/)
 
-### Submission Guidelines
+Plasma fields, wormholes, starfields and rotating bars.
 
-1. **Fork this repository**
-2. **Create your design** following the PNG requirements above
-3. **Add to `designs/` directory:**
-   ```
-   designs/your-topic/
-   ├── your-design.gif (optional, source file)
-   ├── your-design.png (required, badge-ready)
-   └── README.md (description, upload command, author section - optional)
-   ```
-4. **Add author credit** (optional): Include an Author section in your design's README with your GitHub/social links to get credit for your work
-5. **Add your design to `index.json`** to list it in the Badge Magic app
-   (see [Listing a design in the app](#listing-a-design-in-the-app))
-6. **Test on your badge** before submitting
-7. **Open a Pull Request** with:
-   - Clear title (e.g., "Add dancing robot animation")
-   - Description of your design
-   - Screenshot or GIF preview
-   - Upload command
+14 designs: `plasma`, `cylon`, `dna`, `flythrough`, `flythrough-gate`, `lissajous`, `metaballs`, `rasterbars`, `raypulse`, `starfield`, `starfield-rays`, `tunnel`, `twister`, `warp`. → **[designs/demoscene/](designs/demoscene/)**
 
-### Listing a design in the app
+### Arcade
 
-The Badge Magic app will use `index.json` to show the designs of this
-repository. Add one entry per design to the `designs` list:
+[![Arcade](previews/pacman.gif)](designs/arcade/)
 
-```json
-{"id": "dancing-robot", "name": "Dancing Robot", "file": "designs/robots/dancing-robot.png", "author": "your-name", "license": "Apache-2.0", "speed": 5}
-```
+Five arcade cabinets playing themselves.
 
-- **id:** unique, with lowercase letters, digits and hyphens only. Do not change
-  it later.
-- **name:** shown in the app, without any of `\ / : * ? " < > |`
-- **file:** path of the badge-ready PNG, with up to 123 frames of 44x11 pixels
-  side by side
-- **author:** name to credit
-- **license:** license of the design
-- **speed:** from 1 (slowest) to 8 (fastest)
+5 designs: `pacman`, `breakout`, `invaders`, `pong`, `snake`. → **[designs/arcade/](designs/arcade/)**
 
-### Design Tips
+### Cartoons
 
-- **High contrast** works best on LED displays
-- **Bold lines** are more visible than fine details
-- **12-24 frames** is a good range for smooth animations
-- **Test on the actual badge** - it looks different than on screen!
-- **Invert colors** if needed (negate filter)
+[![Cartoons](previews/cat-mouse.gif)](designs/cartoons/)
 
-### What We're Looking For
+Small gags that play out over a few seconds and start again.
 
-- Pixel art animations
-- Holiday/seasonal designs
-- Gaming references
-- Memes and internet culture
-- Abstract patterns
-- Custom logos
-- Text effects
+11 designs: `cat-mouse`, `boing`, `coffee`, `drive`, `gum`, `live`, `moody`, `peekaboo`, `splat`, `tank`, `wipers`. → **[designs/cartoons/](designs/cartoons/)**
 
-## Tools & Resources
+### Meters and scopes
 
-- [Piskel](https://www.piskelapp.com/) - Free online pixel art editor
-- [Aseprite](https://www.aseprite.org/) - Professional pixel art tool
-- [GIMP](https://www.gimp.org/) - Free image editor with animation support
-- [FFmpeg](https://ffmpeg.org/) - Command-line video/image converter
+[![Meters and scopes](previews/equalizer.gif)](designs/meters/)
+
+The badge as an instrument: waveforms, a spectrum meter, a sonar sweep.
+
+6 designs: `equalizer`, `newton`, `oscilloscope`, `radar`, `signal`, `subwoofer`. → **[designs/meters/](designs/meters/)**
+
+### Hearts
+
+[![Hearts](previews/pulse.gif)](designs/hearts/)
+
+Heartbeats, and the ripples they send out.
+
+5 designs: `pulse`, `heart-balloons`, `heartbeat`, `pulse-alt`, `pulse-vertical`. → **[designs/hearts/](designs/hearts/)**
+
+### Fire and water
+
+[![Fire and water](previews/fire.gif)](designs/elements/)
+
+Flame, rain and surf: the slow, shapeless things.
+
+5 designs: `fire`, `raindrops`, `storm`, `wave`, `wave-curl`. → **[designs/elements/](designs/elements/)**
+
+### Space
+
+[![Space](previews/fireworks.gif)](designs/space/)
+
+Liftoffs, saucers and things that explode overhead.
+
+6 designs: `fireworks`, `beam`, `fireworks-vertical`, `rocket`, `satellite`, `ufo`. → **[designs/space/](designs/space/)**
+
+### Underwater
+
+[![Underwater](previews/diver.gif)](designs/underwater/)
+
+A diver, a periscope and a fishing line, for a badge worn on its end.
+
+3 designs: `diver`, `fishing`, `periscope`. → **[designs/underwater/](designs/underwater/)**
+
+### Outdoors
+
+[![Outdoors](previews/moon.gif)](designs/nature/)
+
+A palm in the sun, a moonrise with a wolf, and a flock that never settles.
+
+3 designs: `moon`, `boids`, `palm`. → **[designs/nature/](designs/nature/)**
+
+## Which file for which badge
+
+Several designs come in more than one length because not every badge plays a
+long one. During our testing:
+
+| Firmware on the badge | Longest animation it played completely |
+|---|---|
+| Original firmware, older build | 88 frames |
+| Original firmware, newer build | 42 frames |
+| [badgemagic-firmware](https://github.com/fossasia/badgemagic-firmware) | the longest we tried |
+
+On the newer original build a longer animation restarts early, so the loop
+jumps. Pick a file of 42 frames or fewer there.
+
+`-w 48` is the frame spacing of the original firmware. Leave it out for
+badgemagic-firmware, which steps 44.
+
+## Adding one
+
+Designs are welcome. [GUIDE.md](GUIDE.md) has the whole of it: the sizes, the
+conversion, and what to put in the pull request. In short — draw 44×11 frames
+white on black, save a GIF, run `python3 tools/strip.py` to make the
+badge-ready PNG, put it in the topic it belongs to with a line in that topic's
+README, and run `./tools/make-previews.sh` to draw its picture.
 
 ## License
 
 See [LICENSE](LICENSE) file for details.
+
+Some designs come from elsewhere and keep their own licence; the topic page
+says so, and the licence sits beside them in `designs/`.
 
 ## Credits
 

@@ -2,6 +2,19 @@
 
 Patterns from Conway's Game of Life running on the 44×11 display.
 
+## Designs
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="../../previews/life-gliders.gif" width="330" alt="Four gliders moving diagonally"><br><code>life-gliders</code><br>Four gliders moving diagonally</td>
+<td width="50%" align="center"><img src="../../previews/life-spaceships.gif" width="330" alt="Four lightweight spaceships flying sideways"><br><code>life-spaceships</code><br>Four lightweight spaceships flying sideways</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="../../previews/life-glider-gun.gif" width="330" alt="A Gosper glider gun firing gliders"><br><code>life-glider-gun</code><br>A Gosper glider gun firing gliders</td>
+<td width="50%" align="center"><img src="../../previews/life-injected.gif" width="330" alt="A board kept alive by injecting gliders into it"><br><code>life-injected</code><br>A board kept alive by injecting gliders into it</td>
+</tr>
+</table>
+
 ## Files
 
 Each animation comes as a source GIF (44×11 pixels) and as a badge-ready PNG
@@ -15,6 +28,7 @@ with all frames side by side.
 | `life-spaceships-long.gif` | `life-spaceships-long.png` (3872×11) | 88 | The spaceships, longer run |
 | `life-glider-gun.gif` | `life-glider-gun.png` (1320×11) | 30 | A Gosper glider gun firing gliders |
 | `life-glider-gun-long.gif` | `life-glider-gun-long.png` (5280×11) | 120 | The glider gun, longer run |
+| `life-injected.gif` | `life-injected.png` (5280×11) | 120 | A board kept alive by injecting gliders into it |
 
 ## Upload to Badge
 
@@ -56,3 +70,8 @@ The PNG files were made from the GIFs by placing the frames next to each other.
 ## Author
 
 Created by [@marcoag](https://github.com/marcoag)
+
+`life-injected` was created by [@Lartsch](https://github.com/Lartsch) with the effect
+engine in [badgemagic-animations](https://github.com/Lartsch/badgemagic-animations),
+and is used here under the MIT licence — the text is in
+[`../LICENSE-lartsch.txt`](../LICENSE-lartsch.txt).

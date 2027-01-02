@@ -2,6 +2,19 @@
 
 Jellyfish drifting across the display, pulsing as they swim.
 
+## Designs
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="../../previews/jellyfish.gif" width="330" alt="Jellyfish swimming upright, drifting sideways"><br><code>jellyfish</code><br>Jellyfish swimming upright, drifting sideways</td>
+<td width="50%" align="center"><img src="../../previews/jellyfish-vertical.gif" width="330" alt="Jellyfish for a badge worn rotated by 90 degrees"><br><code>jellyfish-vertical</code><br>Jellyfish for a badge worn rotated by 90 degrees</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="../../previews/jellyfish-drifting.gif" width="330" alt="One jellyfish on a current, wrapping both panel edges"><br><code>jellyfish-drifting</code><br>One jellyfish on a current, wrapping both panel edges</td>
+<td width="50%"></td>
+</tr>
+</table>
+
 ## Files
 
 Each animation comes as a source GIF (44×11 pixels) and as a badge-ready PNG
@@ -12,6 +25,7 @@ with all frames side by side.
 | `jellyfish.gif` | `jellyfish.png` (3872×11) | 88 | Jellyfish swimming upright, drifting sideways |
 | `jellyfish-vertical.gif` | `jellyfish-vertical.png` (3872×11) | 88 | Jellyfish lying on their side, for a badge worn rotated by 90 degrees |
 | `jellyfish-vertical-6.gif` | `jellyfish-vertical-6.png` (264×11) | 6 | Short loop of the rotated jellyfish |
+| `jellyfish-drifting.gif` | `jellyfish-drifting.png` (5280×11) | 120 | One jellyfish on a current, wrapping both panel edges |
 
 ## Upload to Badge
 
@@ -54,3 +68,8 @@ The PNG files were made from the GIFs by placing the frames next to each other.
 ## Author
 
 Created by [@marcoag](https://github.com/marcoag)
+
+`jellyfish-drifting` was created by [@Lartsch](https://github.com/Lartsch) with the effect
+engine in [badgemagic-animations](https://github.com/Lartsch/badgemagic-animations),
+and is used here under the MIT licence — the text is in
+[`../LICENSE-lartsch.txt`](../LICENSE-lartsch.txt).
