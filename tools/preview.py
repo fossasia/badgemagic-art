@@ -90,7 +90,18 @@ def main():
         # Two colours and their edges, so a small palette loses nothing; the
         # same one for every frame, or a frame cannot be stored as the
         # difference from the one before it.
-        master = images[0].convert("P", palette=Image.ADAPTIVE, colors=16)
+        #
+        # The palette is chosen from the colours the frames use, one pixel of
+        # each, rather than from the frames themselves. A panel is mostly
+        # dark, so picking by how often a colour appears spends the palette on
+        # the dark and leaves the lit dots to the nearest thing left over: a
+        # sparse design came out with no bright dot in it at all.
+        seen = set()
+        for image in images:
+            seen.update(colour for _, colour in image.getcolors(maxcolors=1 << 20))
+        swatch = Image.new("RGB", (len(seen), 1))
+        swatch.putdata(sorted(seen))
+        master = swatch.convert("P", palette=Image.ADAPTIVE, colors=16)
         flat = [im.quantize(palette=master, dither=Image.Dither.NONE) for im in images]
         flat[0].save(args.out, save_all=True, append_images=flat[1:],
                      duration=round(1000 / args.fps), loop=0, optimize=True)
