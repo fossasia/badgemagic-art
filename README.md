@@ -2,6 +2,9 @@
 
 A collection of pixel art designs for LED name badges (11x44 pixel displays).
 
+**[Browse the designs](DESIGNS.md)** — every design with a picture of what it
+looks like on a badge.
+
 ## Hardware Compatibility
 
 This repository contains designs for LED badges with:
@@ -76,6 +79,19 @@ The badge requires PNGs with specific dimensions:
 
 #### Conversion Command
 
+Once the GIF is 44×11, `tools/strip.py` writes the badge-ready PNG and says
+what it made, so the result can be checked rather than trusted:
+
+```bash
+python3 tools/strip.py designs/your-topic/your-design.gif
+```
+
+It needs python3 and Pillow. Add `--invert` if your GIF is dark art on a
+light background, which is what most pixel-art editors export — the script
+says so if more than half of the average frame comes out lit.
+
+The same thing with ffmpeg, if you would rather:
+
 ```bash
 # Basic conversion (13 frames)
 ffmpeg -i your_animation.gif -filter:v "negate,tile=13x1" -frames:v 1 -y output.png
@@ -137,59 +153,17 @@ tile=13x1" -frames:v 1 -y output.png
 
 ## Examples
 
-### Nyan Cat
+[DESIGNS.md](DESIGNS.md) has every design in the repository, each with a
+picture of it on a badge, its frame counts and the command that uploads it.
+In short:
 
-Located in `designs/nyan-cat/`:
-
-- `nyan-cat.gif` - Source GIF (44×11, 13 frames)
-- `nyan-cat.png` - Converted for badge (572×11)
-
-Upload command:
-```bash
-./led-badge-11x44.py -m 4 -s 8 :designs/nyan-cat/nyan-cat.png:
-```
-
-A second version, `nyan-cat-rainbow.gif`, has a rainbow trail and passing stars
-(66 frames):
-
-```bash
-./led-badge-11x44.py -m 5 -s 3 -w 48 :designs/nyan-cat/nyan-cat-rainbow.gif:
-```
-
-### Eyes
-
-Located in `designs/eyes/`: two big eyes that blink, and a smile.
-
-```bash
-./led-badge-11x44.py -m 5 -s 5 -w 48 :designs/eyes/eyes.gif:
-```
-
-### Rain
-
-Located in `designs/rain/`: falling rain in four loop lengths (6, 42, 44 and 88
-frames).
-
-```bash
-./led-badge-11x44.py -m 5 -s 5 -w 48 :designs/rain/digital-rain-42.gif:
-```
-
-### Jellyfish
-
-Located in `designs/jellyfish/`: jellyfish drifting across the display, upright
-or rotated for a badge worn sideways.
-
-```bash
-./led-badge-11x44.py -m 5 -s 3 -w 48 :designs/jellyfish/jellyfish-vertical-6.gif:
-```
-
-### Game of Life
-
-Located in `designs/game-of-life/`: gliders, spaceships and a glider gun from
-Conway's Game of Life.
-
-```bash
-./led-badge-11x44.py -m 5 -s 5 -w 48 :designs/game-of-life/life-glider-gun.gif:
-```
+| Design | Topic |
+|---|---|
+| Nyan Cat, plain and with a rainbow trail | `designs/nyan-cat/` |
+| Digital rain, in four loop lengths | `designs/rain/` |
+| Two eyes that blink, and a smile | `designs/eyes/` |
+| Jellyfish, upright or for a badge worn sideways | `designs/jellyfish/` |
+| Gliders, spaceships and a glider gun from Conway's Game of Life | `designs/game-of-life/` |
 
 Designs are grouped by topic, one directory per topic. See the `README.md` in
 each directory for the files, frame counts and which badge firmware plays them.
@@ -209,9 +183,11 @@ We welcome your pixel art designs!
    ├── your-design.png (required, badge-ready)
    └── README.md (description, upload command, author section - optional)
    ```
-4. **Add author credit** (optional): Include an Author section in your design's README with your GitHub/social links to get credit for your work
-5. **Test on your badge** before submitting
-6. **Open a Pull Request** with:
+4. **Build the badge-ready PNG** with `python3 tools/strip.py designs/your-topic/your-design.gif`
+5. **Add it to [DESIGNS.md](DESIGNS.md)**: put the design in the list at the top of `tools/make-previews.sh`, run that script to draw its picture, and write its section
+6. **Add author credit** (optional): Include an Author section in your design's README with your GitHub/social links to get credit for your work
+7. **Test on your badge** before submitting
+8. **Open a Pull Request** with:
    - Clear title (e.g., "Add dancing robot animation")
    - Description of your design
    - Screenshot or GIF preview
@@ -241,6 +217,12 @@ We welcome your pixel art designs!
 - [Aseprite](https://www.aseprite.org/) - Professional pixel art tool
 - [GIMP](https://www.gimp.org/) - Free image editor with animation support
 - [FFmpeg](https://ffmpeg.org/) - Command-line video/image converter
+
+### In this repository
+
+- `tools/strip.py` - a 44×11 GIF to the badge-ready PNG
+- `tools/preview.py` - a badge-ready PNG drawn as the LEDs show it
+- `tools/make-previews.sh` - redraws every picture in [DESIGNS.md](DESIGNS.md)
 
 ## License
 
