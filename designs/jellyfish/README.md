@@ -7,7 +7,7 @@ Jellyfish drifting across the display, pulsing as they swim.
 <table>
 <tr>
 <td width="50%" align="center"><img src="../../previews/jellyfish.gif" width="330" alt="Jellyfish swimming upright, drifting sideways"><br><code>jellyfish</code><br>Jellyfish swimming upright, drifting sideways</td>
-<td width="50%" align="center"><img src="../../previews/jellyfish-vertical.gif" width="330" alt="The same, for a badge worn rotated by 90 degrees"><br><code>jellyfish-vertical</code><br>The same, for a badge worn rotated by 90 degrees</td>
+<td width="50%" align="center"><img src="../../previews/jellyfish-vertical.gif" width="330" alt="Jellyfish for a badge worn rotated by 90 degrees"><br><code>jellyfish-vertical</code><br>Jellyfish for a badge worn rotated by 90 degrees</td>
 </tr>
 <tr>
 <td width="50%" align="center"><img src="../../previews/jellyfish-drifting.gif" width="330" alt="One jellyfish on a current, wrapping both panel edges"><br><code>jellyfish-drifting</code><br>One jellyfish on a current, wrapping both panel edges</td>

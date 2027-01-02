@@ -3,6 +3,8 @@
 Pixel art for the 44×11 LED name badges: 71 designs in 14 topics, each as a
 source GIF and as a badge-ready PNG with its frames side by side.
 
+**[Every design in one list →](DESIGNS.md)**
+
 **[How to upload one, and how to make your own →](GUIDE.md)**
 
 The pictures below are drawn from each design's own badge-ready PNG — the same
@@ -14,6 +16,8 @@ longer than 48 frames is cut short here.
 
 Each topic has its own directory under `designs/`, and its page there shows
 every design in it with the frame counts, the upload command and the author.
+For a flat list of all of them with the directory each is in, see
+[DESIGNS.md](DESIGNS.md).
 
 ### Nyan Cat
 

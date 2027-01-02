@@ -1,7 +1,8 @@
 # Making and uploading designs
 
 How to put a design on a badge, and how to make one of your own. The designs
-themselves are in the [README](README.md).
+themselves are in the [README](README.md), and [DESIGNS.md](DESIGNS.md) lists
+every one of them with the directory it is in.
 
 ## Hardware Compatibility
 
